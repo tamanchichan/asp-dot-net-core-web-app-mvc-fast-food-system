@@ -13,6 +13,20 @@ input, textarea {
     width: 200px;
 }
 
+/* #region input[type=number] */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+/* #endregion */
+
 .order-type input {
     appearance: radio;
     margin-left: 5px;
@@ -22,9 +36,9 @@ input, textarea {
     margin: 0px 10px;
 }
 
-.order-type div input {
-    width: fit-content;
-}
+    .order-type div input {
+        width: fit-content;
+    }
 
 .observations label {
     align-self: self-start;
@@ -54,9 +68,9 @@ input, textarea {
     cursor: pointer;
 }
 
-::deep .customer-result:hover {
-    background-color: #e5e5e5;
-}
+    ::deep .customer-result:hover {
+        background-color: #e5e5e5;
+    }
 
 #additionalCharge, #deliveryFee, #discount {
     width: 75px;

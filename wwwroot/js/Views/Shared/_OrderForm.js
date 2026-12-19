@@ -243,6 +243,12 @@ document.addEventListener("DOMContentLoaded", function () {
     updateTotalPrice();
 });
 
+document.querySelectorAll('input[type="number"]').forEach(input => {
+    input.addEventListener("wheel", event => {
+        event.preventDefault();
+    });
+});
+
 async function searchCustomerByPhone(value) {
     if (value.length < 3) {
         customersPhoneNumberResultDiv.hidden = true;
