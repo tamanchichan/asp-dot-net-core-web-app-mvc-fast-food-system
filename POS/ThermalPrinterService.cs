@@ -726,7 +726,7 @@ namespace asp_dot_net_core_web_app_mvc_fast_food_system.POS
                 leftYPos += textSize.Height;
 
                 // OrderProduct's Additional Price
-                if (orderProductL.AdditionalPrice != null && orderProductL.AdditionalPrice != 0m)
+                if (orderProductL.AdditionalPrice != null && orderProductL.AdditionalPrice > 0m)
                 {
                     string orderProductAdditionalPriceText = $"(+{orderProductL.AdditionalPrice.ToString("C", new CultureInfo("en-CA"))})";
 
@@ -803,7 +803,7 @@ namespace asp_dot_net_core_web_app_mvc_fast_food_system.POS
                 rightYPos += textSize.Height;
 
                 // OrderProduct's Additional Price
-                if (orderProductR.AdditionalPrice != null && orderProductR.AdditionalPrice != 0m)
+                if (orderProductR.AdditionalPrice != null && orderProductR.AdditionalPrice > 0m)
                 {
                     string orderProductAdditionalPriceText = $"(+{orderProductR.AdditionalPrice.ToString("C", new CultureInfo("en-CA"))})";
 
