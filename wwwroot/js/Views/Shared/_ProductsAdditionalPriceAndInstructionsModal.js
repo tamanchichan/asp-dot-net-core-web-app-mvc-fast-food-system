@@ -82,7 +82,13 @@ function openEditProductModal(product) {
         }
 
         checkbox.checked = product.options.some(
-            o => o.toUpperCase() === formattedOption
+            option =>
+                option.replaceAll("&", "AND")
+                    .replaceAll(" ", "")
+                    .toUpperCase() ===
+                formattedOption.replaceAll("&", "AND")
+                        .replaceAll(" ", "")
+                        .toUpperCase()
         );
     });
 
