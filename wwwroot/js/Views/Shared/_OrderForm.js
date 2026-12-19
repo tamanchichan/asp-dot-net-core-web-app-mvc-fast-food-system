@@ -56,47 +56,49 @@ if (isEditOrder.value === "false") {
         const value = customerPhoneNumberInput.value;
         localStorage.setItem("customerPhoneNumber", value);
 
-        if (value.length < 3) {
-            customersPhoneNumberResultDiv.hidden = true;
-            customersPhoneNumberResultDiv.innerHTML = "";
-            return;
-        }
+        // #region searchCustomerByPhone method:
+        // if (value.length < 3) {
+        //     customersPhoneNumberResultDiv.hidden = true;
+        //     customersPhoneNumberResultDiv.innerHTML = "";
+        //     return;
+        // }
 
-        const response = await fetch(`/Shared/SearchCustomers?phoneNumber=${value}`);
-        const customers = await response.json();
+        // const response = await fetch(`/Shared/SearchCustomers?phoneNumber=${value}`);
+        // const customers = await response.json();
 
-        customersPhoneNumberResultDiv.innerHTML = "";
-        customersPhoneNumberResultDiv.hidden = customers.length === 0;
+        // customersPhoneNumberResultDiv.innerHTML = "";
+        // customersPhoneNumberResultDiv.hidden = customers.length === 0;
 
-        customers.forEach((customer) => {
-            const div = document.createElement("div");
+        // customers.forEach((customer) => {
+        //     const div = document.createElement("div");
 
-            div.classList.add("customer-result")
+        //     div.classList.add("customer-result")
 
-            div.textContent = customer.phoneNumber;
+        //     div.textContent = customer.phoneNumber;
 
-            div.addEventListener("click", () => {
-                if (customer.name) {
-                    customerNameInput.value = customer.name;
-                    localStorage.setItem("customerName", customer.name);
-                }
+        //     div.addEventListener("click", () => {
+        //         if (customer.name) {
+        //             customerNameInput.value = customer.name;
+        //             localStorage.setItem("customerName", customer.name);
+        //         }
 
-                if (customer.phoneNumber) {
-                    customerPhoneNumberInput.value = customer.phoneNumber;
-                    localStorage.setItem("customerPhoneNumber", customer.phoneNumber);
-                }
+        //         if (customer.phoneNumber) {
+        //             customerPhoneNumberInput.value = customer.phoneNumber;
+        //             localStorage.setItem("customerPhoneNumber", customer.phoneNumber);
+        //         }
 
-                if (customer.address) {
-                    customerAddressInput.value = customer.address;
-                    localStorage.setItem("customerAddress", customer.address);
-                }
+        //         if (customer.address) {
+        //             customerAddressInput.value = customer.address;
+        //             localStorage.setItem("customerAddress", customer.address);
+        //         }
 
-                customersPhoneNumberResultDiv.innerHTML = "";
-                customersPhoneNumberResultDiv.hidden = true;
-            });
+        //         customersPhoneNumberResultDiv.innerHTML = "";
+        //         customersPhoneNumberResultDiv.hidden = true;
+        //     });
 
-            customersPhoneNumberResultDiv.appendChild(div);
-        });
+        //     customersPhoneNumberResultDiv.appendChild(div);
+        // });
+        // #endregion
     });
 
     if (localStorage.getItem("customerPhoneNumber")) {
@@ -181,6 +183,12 @@ if (isEditOrder.value === "false") {
 }
 // #endregion
 
+customerPhoneNumberInput.addEventListener("input", async () => {
+    const value = customerPhoneNumberInput.value;
+
+    await searchCustomerByPhone(value);
+})
+
 const subTotalPriceElement = document.getElementById("subTotalPrice");
 const subTotalPrice = parseFloat(subTotalPriceElement.dataset.value) || 0;
 const gstElement = document.getElementById("gst");
@@ -234,3 +242,47 @@ discountInput.addEventListener("input", updateTotalPrice);
 document.addEventListener("DOMContentLoaded", function () {
     updateTotalPrice();
 });
+
+async function searchCustomerByPhone(value) {
+    if (value.length < 3) {
+        customersPhoneNumberResultDiv.hidden = true;
+        customersPhoneNumberResultDiv.innerHTML = "";
+        return;
+    }
+
+    const response = await fetch(`/Shared/SearchCustomers?phoneNumber=${value}`);
+    const customers = await response.json();
+
+    customersPhoneNumberResultDiv.innerHTML = "";
+    customersPhoneNumberResultDiv.hidden = customers.length === 0;
+
+    customers.forEach((customer) => {
+        const div = document.createElement("div");
+
+        div.classList.add("customer-result")
+
+        div.textContent = customer.phoneNumber;
+
+        div.addEventListener("click", () => {
+            if (customer.name) {
+                customerNameInput.value = customer.name;
+                localStorage.setItem("customerName", customer.name);
+            }
+
+            if (customer.phoneNumber) {
+                customerPhoneNumberInput.value = customer.phoneNumber;
+                localStorage.setItem("customerPhoneNumber", customer.phoneNumber);
+            }
+
+            if (customer.address) {
+                customerAddressInput.value = customer.address;
+                localStorage.setItem("customerAddress", customer.address);
+            }
+
+            customersPhoneNumberResultDiv.innerHTML = "";
+            customersPhoneNumberResultDiv.hidden = true;
+        });
+
+        customersPhoneNumberResultDiv.appendChild(div);
+    });
+};
