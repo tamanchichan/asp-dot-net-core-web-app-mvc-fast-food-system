@@ -1,0 +1,12 @@
+﻿.report {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 15px 0px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.report p {
+    flex: 1;
+    text-align: center;
+}

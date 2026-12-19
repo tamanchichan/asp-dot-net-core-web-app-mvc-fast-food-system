@@ -1,0 +1,27 @@
+﻿.orders-report {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.orders-report-page .flex {
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.product {
+    margin: 15px 0px;
+    text-align: center;
+}
+
+/* these are not being used atm */
+::deep .product-instructions, .product-options {
+    font-weight: 200;
+    text-transform: uppercase;
+    margin-left: 45px;
+}
+
+::deep .product-instructions ul, .product-options ul {
+    list-style: disc;
+}

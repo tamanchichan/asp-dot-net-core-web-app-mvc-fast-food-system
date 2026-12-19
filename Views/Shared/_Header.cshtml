@@ -7,6 +7,10 @@
             <a asp-action="Index" asp-controller="Orders"><li>Orders</li></a>
             <a asp-action="Index" asp-controller="Customers"><li>Customers</li></a>
             <a asp-action="Index" asp-controller="Products"><li>Products</li></a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Index" asp-controller="Reports"><li>Reports</li></a>
+            }
         </ul>
         <partial name="_LoginPartial" /> @* Update _LoginPartial's View *@
     </nav>

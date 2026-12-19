@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Reports Page";
+}
+
+@using asp_dot_net_core_web_app_mvc_fast_food_system.Models.VM;
+@using System.Globalization;
+
+@model List<DailySalesReportVM>
+
+<div class="container reports-page">
+    <h2>Reports Page</h2>
+    
+    @foreach(DailySalesReportVM report in Model)
+    {
+        <a asp-action="Orders" asp-controller="Reports" asp-route-date="@report.Date.ToString("yyyy-MM-dd")">
+            <div class="report">
+                <p>Date: @report.Date.ToString("yyyy-MM-dd")</p>
+                <p>Total Orders: @report.TotalOrders</p>
+                <p>Total Sales: @report.TotalSales.ToString("C", new CultureInfo("en-CA"))</p>
+            </div>
+        </a>
+    }
+</div>
