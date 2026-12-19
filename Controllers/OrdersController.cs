@@ -170,7 +170,7 @@ namespace asp_dot_net_core_web_app_mvc_fast_food_system.Controllers
 
             Customer customer = _context.Customers.FirstOrDefault(c => c.Id == customerId);
 
-            if (customer == null && !(String.IsNullOrEmpty(customerPhoneNumber)))
+            if (customer == null && !(String.IsNullOrEmpty(customerPhoneNumber)) || customer != null && !String.IsNullOrEmpty(customerPhoneNumber))
             {
                 customer = _context.Customers.FirstOrDefault(c => c.PhoneNumber == customerPhoneNumber);
 
