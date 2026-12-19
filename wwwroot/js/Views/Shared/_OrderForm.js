@@ -6,10 +6,10 @@ const customerNameInput = document.getElementById("customerName");
 const customersPhoneNumberResultDiv = document.querySelector(".customers-phone-number-result");
 const customerPhoneNumberInput = document.getElementById("customerPhoneNumber");
 const customerAddressInput = document.getElementById("customerAddress");
-const additionalChargeInput = document.getElementById("additionalCharge");
 
-const deliveryFeeInput = document.getElementById("deliveryFee");
+const additionalChargeInput = document.getElementById("additionalCharge");
 const discountInput = document.getElementById("discount");
+const deliveryFeeInput = document.getElementById("deliveryFee");
 const readyDateOnlyInput = document.getElementById("readyDateOnly");
 const readyTimeOnlyInput = document.getElementById("readyTimeOnly");
 let orderFormCart = document.getElementById("orderFormCart");
@@ -123,6 +123,15 @@ if (isEditOrder.value === "false") {
         additionalChargeInput.value = localStorage.getItem("additionalCharge");
     }
 
+    // Discount
+    discountInput.addEventListener("input", function () {
+        localStorage.setItem("discount", this.value);
+    });
+
+    if (localStorage.getItem("discount")) {
+        discountInput.value = localStorage.getItem("discount");
+    }
+
     // Delivery Fee
     deliveryFeeInput.addEventListener("input", function () {
         localStorage.setItem("deliveryFee", this.value);
@@ -135,15 +144,6 @@ if (isEditOrder.value === "false") {
     if (deliveryFeeInput.value !== "" && deliveryFeeInput.value !== "0") {
         const deliveryRadio = document.getElementById("delivery");
         deliveryRadio.checked = true;
-    }
-
-    // Discount
-    discountInput.addEventListener("input", function () {
-        localStorage.setItem("discount", this.value);
-    });
-
-    if (localStorage.getItem("discount")) {
-        discountInput.value = localStorage.getItem("discount");
     }
 
     // Ready Date
@@ -206,13 +206,13 @@ async function getRoundedValue(num, decimals = 2) {
 
 async function updateTotalPrice() {
     const additionalCharge = parseFloat(additionalChargeInput.value.replace(",", ".")) || 0;
-    const deliveryFee = parseFloat(deliveryFeeInput.value.replace(",", ".")) || 0;
     const discount = parseFloat(discountInput.value.replace(",", ".")) || 0;
     const baseSubTotal = parseFloat(subTotalPriceElement.dataset.base) || 0;
-    const subTotal = baseSubTotal + additionalCharge;
+    const subTotal = (baseSubTotal + additionalCharge) - discount;
+    const deliveryFee = parseFloat(deliveryFeeInput.value.replace(",", ".")) || 0;
     const gst = await getRoundedValue(subTotal * 0.05);
     const pst = await getRoundedValue(subTotal * 0.07);
-    const total = ((subTotal + gst + pst) + deliveryFee) - discount;
+    const total = ((subTotal + gst + pst) + deliveryFee);
 
     gstElement.textContent = gst.toLocaleString("en-CA", {
         style: "currency",
